@@ -1,3 +1,4 @@
 higgs-boson-detection-2026/
 venv/
 .conda/
+sbatch/
