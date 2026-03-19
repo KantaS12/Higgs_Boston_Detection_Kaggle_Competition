@@ -2,3 +2,6 @@ higgs-boson-detection-2026/
 venv/
 .conda/
 sbatch/
+AutogluonModels/
+.claude
+data/

@@ -32,7 +32,6 @@ class HiggsBosonDetectorOriginal(nn.Module):
         self.fc6 = nn.Linear(300, 1)
 
     def forward(self, x):
-        # Updated to the modern torch.tanh instead of F.tanh
         x = torch.tanh(self.fc1(x))
         x = torch.tanh(self.fc2(x))
         x = torch.tanh(self.fc3(x))
@@ -46,7 +45,7 @@ if __name__ == "__main__":
     print(f"Using device: {device}")
 
     # Pass the device to the Dataset
-    train_dataset = HiggsDataset('higgs-boson-detection-2026/train.csv', device=device)
+    train_dataset = HiggsDataset('/home/kantas/koa_scratch/Higgs_Boston_Detection_Kaggle_Competition/data/higgs-boson-detection-2026/train.csv', device=device)
     
     # Use the built-in PyTorch DataLoader
     train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
@@ -62,7 +61,6 @@ if __name__ == "__main__":
     for epoch in range(10):
         # We only need to track the final loss for the epoch print statement
         for inputs, labels in train_loader:
-            # Zero the gradients FIRST
             optimizer.zero_grad()
             
             outputs = model(inputs)
